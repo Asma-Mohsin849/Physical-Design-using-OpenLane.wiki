@@ -23,9 +23,12 @@ In the pdks folder you have there will be 3 type of pdks.
 1. skywater-pdk
 2. open_pdks
 3. sky130A
+
 skywater-pdk contains all the industry standard designs used normally by cadence. open_pdks contain all the designs used by openlane and sky130A is the combination of the above two. It basically converts industry standard designs to open source designs so they can be used by openlane.
 Here we can see openlane is merging the .LEF files of both the designs to create industry standard openlane pdks.
-<img src="https://user-images.githubusercontent.com/110484578/182667309-6d2c44b6-05ae-4578-a3db-50f3a58d8321.png" width="600" height="500">
+
+
+<img src="https://user-images.githubusercontent.com/110484578/182667309-6d2c44b6-05ae-4578-a3db-50f3a58d8321.png" width="600" height="300">
 
 
 
@@ -33,7 +36,7 @@ Here we can see openlane is merging the .LEF files of both the designs to create
 * picorv32a is used as an example in this respository. Here **runs** is the folder that is created by writing **prep -design picorv32a** in the terminal.
 * Inside the runs folder there is a specific folder created by todays date where all conversion data will be stored.
 This can be observed in the picture given below.
-<img src="https://user-images.githubusercontent.com/110484578/182667928-befb3957-cb82-4ed8-a122-e93c1b456c8c.png" width="600" height="250">
+<img src="https://user-images.githubusercontent.com/110484578/182667928-befb3957-cb82-4ed8-a122-e93c1b456c8c.png" width="600" height="200">
 
 
 
