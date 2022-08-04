@@ -85,10 +85,41 @@ Next we want to see our file in magic. For this write the following command in a
 
 <img src="https://user-images.githubusercontent.com/110484578/182929802-966ec741-48d4-4a92-9b8a-e7420167aae0.png" width="400" height="300">
 
-## PLACEMENT and ROUTING
+## PLACEMENT 
+After floor planning, the next step we have is placement. In this step we place standard cells at such positions that signal is not lost and wire length is to be kept minimum. In some cases, however it is not possible to avoid long wires, so what we do is that we add repeaters or buffers that replicate our signals after small distances. Hence signal integrity is not compromised. 
+
+Now in order to perform placement write the command of **run_placement** in the 1st terminal. Openlane will automatically place all the cells at the best available spots.
+
 ### Magic view
+Now in order to view this in magic we write the following command in another terminal.
+
+<img src="https://user-images.githubusercontent.com/110484578/182931612-286122ad-e79e-4ca3-a3c5-3c06d3fd1345.png" width="1000" height="30">
+
+
+It will automatically place all the cells as shown below
+
+<img src="https://user-images.githubusercontent.com/110484578/182931775-423809d9-3fc4-4b6f-a59f-402eb8c5c45d.png" width="400" height="300">
+
+
 ## Cell Design Flow
-### Inputs
-### Design Steps
-### Outputs
+In order to design cells in a library, we have to follow 3 steps.
+
+### 1. Inputs
+First gather all the inputs such as PDKs, DRC and LVS rules, spice models and user- defined specifications. User -defined specifications include cell height, supply voltage, pin locations etc. We have to gather all the foundry and user specifications before getting into the actual design step.
+
+### 2.  Design Steps
+This step includes circuit design, layout design( using Euler's path and stick diagram) and characterization(in terms of time).
+
+### 3. Outputs
+Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extracted spice netlist(.cir). These files we get till the layout stage and after characterization we also get timing, noise and power files as output.
+
 ## Characterization Steps of a cell
+1. Read the model files.
+2. Read the extracted spice netlist.
+3. Recognize behavior of the circuit.
+4. Read the sub circuit of inverter.
+5. Connect power supply.
+6. Apply stimulus/inputs.
+7. Provide necessary output capacitance(should be variable).
+8. Provide necessary stimulation command.
+9. Feed all inputs from 1-8 in the form of configuration file to characterization software called **GUNA** which will in return give us timing, noise and power files.
