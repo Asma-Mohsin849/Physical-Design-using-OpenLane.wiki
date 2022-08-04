@@ -68,7 +68,23 @@ Suppose we have our voltage source far away from the circuit and we need long wi
 Now suppose we have a circuit with 4 different blocks with each one having their own decoupling capacitor. Now if all of them discharges at the same time the ground voltage will go a little above 0 called **Ground Bounce**. Similarly if they all try to get charged at the same time they will cause source voltage to drop below its level temporarily called **Voltage Droop**. So in order to solve this problem we need multiple voltage supplies. Therefore we add voltage and ground lines in floor planning called **mesh**.
 
 ## FLOOR PLANNING
+After we have synthesized our code successfully, the size of the core is calculated according to the size of all the cells in the circuit. Next we place power and ground grids all over it and put the pre-placed cells on our floor. After this comes the process of pin placement. Pins are placed on the surroundings of our core. General practice is that input pins are placed on left and output pins are placed on right. However this configuration is not fixed. After we have done all this, logical cell blockage is done so our standard cells cannot be placed on the pins area. 
+Also note that clock pins are kept large so that they offer least resistance.
+
+Now after we have run our design till synthesis successfully, now we will move to floorplanning. Type the command **run_floorplan** in the terminal. If you do not get any errors at the end, this means our floor planning has been done successfully. 
+
+If we make any changes in the sky130A_sky130_fd_sc_hd_config.tcl design file, it will have higher priority over the config.tcl and floorplan.tcl file. This **run_floorpan** will create a .def file in openlane/designs/picorv32a/runs/today's date folder/results/floorplan/.
+
 ### Magic view
+Next we want to see our file in magic. For this write the following command in another terminal at the directory of openlane/designs/picorv32a/runs/today's date folder/results/floorplan/.
+
+<img src="https://user-images.githubusercontent.com/110484578/182929343-fdcfc957-9332-46c4-8b4b-2657c9e0b481.png" width="1000" height="30">
+
+ This will open the following window which shows the floorplan of our design.
+
+
+<img src="https://user-images.githubusercontent.com/110484578/182929802-966ec741-48d4-4a92-9b8a-e7420167aae0.png" width="400" height="300">
+
 ## PLACEMENT and ROUTING
 ### Magic view
 ## Cell Design Flow
