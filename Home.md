@@ -49,3 +49,30 @@ This can be observed in the picture given below.
 * This specifies how much do we have the clock area out of the total design area. 
 <img src="https://user-images.githubusercontent.com/110484578/182668324-36f6e9a8-d925-44cb-b1b4-535c7dc4e393.png" width="600" height="500">
 
+***
+
+# Sky130 Day 2 - Good floorplan vs bad floorplan and introduction to library cells
+Before digging in there are some important concepts you should know about. Let us have a look at them.
+## Utilization factor and Aspect ratio
+Utilization factor tells us how much of the total core area have our design used. In ideal case it is 1 which will only happen if we have fully utilized our core. However in practical designs that is not the case. It is about 0.25 in practical circuits. 
+Aspect ratio is height/width of the core. It tells us about the shape of the core. If this ratio is 1 it means we have a perfect square. 
+
+## Pre-placed cell
+Pre-placed cells are those that are included in the design during the floorplanning process. Their position is fixed once set so it should be well defined. These cells are basically implemented only once and are reused. Examples of some of the pre-placed cells are Memory, comparator, mux etc.
+
+## Noise Margin
+Long wires have resistance and capacitance that causes voltage drop across them. Therefore at the point where we are supposed to get a voltage of 1V we might get 0.7V. So how does the cell getting this signal identify it? Here the concept of noise margin comes into play. Noise margins basically defines ranges of inputs which it will consider low and high. Now as long as our signal remains either between Vol-Vil or Vih-Voh it will be recognized correctly. 
+
+## Decoupling capacitor
+Suppose we have our voltage source far away from the circuit and we need long wires to make connections. In this case resistance and capacitance of the wire will cause voltage drop across it. In this case we can use decoupling capacitor that is placed in parallel and near to the circuitry. It will get charges to source voltage and will supply the circuit this voltage when needed. And when the circuit is not charging it will charge through the source.
+Now suppose we have a circuit with 4 different blocks with each one having their own decoupling capacitor. Now if all of them discharges at the same time the ground voltage will go a little above 0 called **Ground Bounce**. Similarly if they all try to get charged at the same time they will cause source voltage to drop below its level temporarily called **Voltage Droop**. So in order to solve this problem we need multiple voltage supplies. Therefore we add voltage and ground lines in floor planning called **mesh**.
+
+## FLOOR PLANNING
+### Magic view
+## PLACEMENT and ROUTING
+### Magic view
+## Cell Design Flow
+### Inputs
+### Design Steps
+### Outputs
+## Characterization Steps of a cell
