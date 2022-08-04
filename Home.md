@@ -106,10 +106,8 @@ In order to design cells in a library, we have to follow 3 steps.
 
 ### 1. Inputs
 First gather all the inputs such as PDKs, DRC and LVS rules, spice models and user- defined specifications. User -defined specifications include cell height, supply voltage, pin locations etc. We have to gather all the foundry and user specifications before getting into the actual design step.
-
 ### 2.  Design Steps
 This step includes circuit design, layout design( using Euler's path and stick diagram) and characterization(in terms of time).
-
 ### 3. Outputs
 Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extracted spice netlist(.cir). These files we get till the layout stage and after characterization we also get timing, noise and power files as output.
 
