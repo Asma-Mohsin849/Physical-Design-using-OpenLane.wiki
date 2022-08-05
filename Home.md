@@ -124,52 +124,90 @@ Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extra
 
 ***
 # Day 3 - Design library cell using Magic Layout and ngspice characterization
-https://github.com/nickson-jose/vsdstdcelldesign
+In this section we will be extracting the spice model of an already built inverter and will perform simulations to see its behavior.
 
 ## Sizing effect of CMOS on rise and fall time
+Normally PMOS is kept twice the size of NMOS due to the fact that the mobility of holes is half as compared to that of electrons. So in order to have same resistances for both the devices, we need to keep the width of PMOS twice that of NMOS. This however also affects the rise and fall time of PMOS. The rise time increases with the increase in width while the fall time decreases. 
+
 ## vstdcelldesign in magic
-<img src="https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png" width="900" height="200">
+Now in order to start the experiment first we need to clone the files from this link:  https://github.com/nickson-jose/vsdstdcelldesign
+
+<img src="https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png" width="800" height="200">
+
+After successfully cloning it, change the directory to vstdcelldesign as shown below.
+
+<img src="https://user-images.githubusercontent.com/110484578/183014227-754d224b-73cb-4d6c-8f14-ca2c41d0f742.png" width="800" height="80">
+
+Now we want to see this cell design using magic. For this both the tech and the mag files are required. Having both those files write the command shown below in the terminal.
+
+<img src="https://user-images.githubusercontent.com/110484578/183015209-995d09e8-0317-4332-a4e3-47b33a84da86.png" width="800" height="70">
 
 
-<img src="https://user-images.githubusercontent.com/110484578/183014227-754d224b-73cb-4d6c-8f14-ca2c41d0f742.png" width="900" height="80">
-
-<img src="https://user-images.githubusercontent.com/110484578/183015209-995d09e8-0317-4332-a4e3-47b33a84da86.png" width="900" height="70">
-
-
+This is the layout of our design that shows the power and ground rails, the CMOS devices, the metal layer connections, in short everything used in our design. You can explore it further by selecting each element and writing **what** in the command window associated with magic.
 <img src="https://user-images.githubusercontent.com/110484578/183015293-4c4ba9d0-4857-4c5e-bf9d-5441846d1726.png" width="500" height="500">
 
 
 ## 16 Mask CMOS process
-### 1. Selecting a substrate
+In order to manufacture a CMOS device we need the 16 Mask process. As the name shows it uses 16 masks during the whole process. Lets have a brief look at each of these steps.
+
+### 1. Selecting a substrate 
+As the first and the foremost important step we have to select the substrate for our device. In this stage we chose the doping level and the orientation of the substrate. However keep in mind that the substrate doping should be less than the well doping. 
 ### 2. Creating active region for transistors
+We do not only have to create pockets but also need to provide isolation between them. For this purpose we follow the typical process. First we take a p type substrate. Grow Silicon dioxide layer on it. Next we deposit silicon nitrate and photoresist on it consecutively. After this **Mask 1** is used to cover all the area expect where we want to create these active regions. Next we expose them to UV radiations for having chemical reactions in the exposed regions after which we etch away the photoresist of the exposed area. Next step is to remove mask, photoresist and pass it through the process of **local oxidation** to harden the active regions. 
 ### 3. n well and p well formation
+In this step we have to go through the same process just that to make p well we have to put **Mask 2** on n well too and vice versa. Also instead of using UV radiations we use Boron for p type and phosphorus for n type wells. This process of creating wells is called **Twin Tub process**. 
 ### 4. Formation of gate
+This is the most crucial step in the formation of CMOS as there are many factors that need to be taken care of. For example in order to control the threshold voltage of the gate, we have to maintain the oxide capacitance and the doping concentration. In this step we follow the same process just that boron and phosphorus implantations are done with low energy. Also note that the oxide needs to be fixed as it has undergone so many chemical reactions till now. So we remove it and grow a new high quality one.
 ### 5. Lightly Doped Drain (LDD) formation
+LDD needs to be created because of the following 2 effects
+1. Hot Electron Effect
+2. Short Channel Effect
+As you know that electric field is inversely proportional to the doping levels so as electric field strength increases it can break Si-Si bonds . Also for short channels drain fields penetrates channel. So in order to avoid these, we create P- and N- drains in pmos and nmos.
 ### 6. Source and Drain formation
+In this step, in order to form source and drain we follow the same process except the fact that the boron and arsenic are implanted with medium energies.
 ### 7. Steps to form contacts and interconnects
+First we need to etch the thin screen oxide using HF acid. Then titanium is deposited on wafer surface using sputtering. After this it is heated in a furnace which results in low resistance titanium. Next polysilicon layer is deposited, then mask is used to cover grown silicon dioxide places after which it is exposed to UV lights. And at last all extra things are etched away.
 ### 8. Higher level metal formation
+Deposit thick layer of silicon dioxide with boron. Next use CMP for planarizing the surface. After this same process is followed except that blanket tungsten is used for contact holes. In this way we create a lot of metal layers that will help us later in the routing step.
+
 
 ## Extracting and updating spice model
 
+In order to extract the spice netlist from the magic layout write the command shown below in the command window of magic.
+
 <img src="https://user-images.githubusercontent.com/110484578/183044049-38a38a2f-c315-47d8-ab27-b5d31fda8053.png" width="500" height="100">
+
+
+After this we need to check if the spice file is extracted or not. For this purpose we listed all the documents in the vsdtcelldesign folder and can see that our file was extracted successfully.
+
 
 <img src="https://user-images.githubusercontent.com/110484578/183044124-828f74af-ae26-4f75-bb57-2a57daab42b2.png" width="600" height="200">
 
-gedit sky130_inv.spice
+
+
+Next open the spice file to view it. It will look something like this.
+
 
 <img src="https://user-images.githubusercontent.com/110484578/183047494-62ef4826-1fa5-4829-be16-046942d1a46b.png" width="400" height="250">
 
+Since we want to edit this file so type **gedit sky130_inv.spice** in the terminal. Next make all the changes such as done in the picture shown below. Here we have added our own pmos and nmos files and given the input of a pulse for simulation.
 
 <img src="https://user-images.githubusercontent.com/110484578/183054495-95a446cc-294f-4543-aed3-0043beec084b.png" width="500" height="350">
 
+
+After making all these changes, save the .spice file and go to the terminal. Now in order to view our file in ngspice write the command **ngspice sky130_inv.spice** in the opened terminal.
 
 <img src="https://user-images.githubusercontent.com/110484578/183054626-dc5530ce-fd6d-4317-874c-3b6109d4d4bd.png" width="850" height="350">
 
 
 ## Plot view in Ngspice
 
+As the last step we want to plot the graphs of input and output vs time in ngspice so for that we need to write the command **plot y vs time a** in the opened ngspice window. Here y is the output and a depicts the input to our circuit.
 
 <img src="https://user-images.githubusercontent.com/110484578/183071534-e8c8d48c-af16-4df1-9e4a-c8009a595edd.png" width="250" height="50">
+
+This is the plot that we get to see at the end. This clearly depicts the functionality of an inverter and from this graph we can find different timings like propagation delay, rise transition time, fall transition time etc.
+
 
 <img src="https://user-images.githubusercontent.com/110484578/183071581-6206785a-814e-4d4f-9925-5c1e71a5f27e.png" width="850" height="300">
 
