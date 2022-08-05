@@ -144,6 +144,8 @@ Now we want to see this cell design using magic. For this both the tech and the 
 
 
 This is the layout of our design that shows the power and ground rails, the CMOS devices, the metal layer connections, in short everything used in our design. You can explore it further by selecting each element and writing **what** in the command window associated with magic.
+
+
 <img src="https://user-images.githubusercontent.com/110484578/183015293-4c4ba9d0-4857-4c5e-bf9d-5441846d1726.png" width="500" height="500">
 
 
