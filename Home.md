@@ -51,7 +51,7 @@ This can be observed in the picture given below.
 
 ***
 
-# Sky130 Day 2 - Good floorplan vs bad floorplan and introduction to library cells
+# Day 2 - Good floorplan vs bad floorplan and introduction to library cells
 Before digging in there are some important concepts you should know about. Let us have a look at them.
 ## Utilization factor and Aspect ratio
 Utilization factor tells us how much of the total core area have our design used. In ideal case it is 1 which will only happen if we have fully utilized our core. However in practical designs that is not the case. It is about 0.25 in practical circuits. 
@@ -123,7 +123,7 @@ Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extra
 9. Feed all inputs from 1-8 in the form of configuration file to characterization software called **GUNA** which will in return give us timing, noise and power files.
 
 ***
-# Sky130 Day 3 - Design library cell using Magic Layout and ngspice characterization
+# Day 3 - Design library cell using Magic Layout and ngspice characterization
 https://github.com/nickson-jose/vsdstdcelldesign
 
 ![image](https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png)
@@ -136,7 +136,22 @@ https://github.com/nickson-jose/vsdstdcelldesign
 
 ![image](https://user-images.githubusercontent.com/110484578/183015293-4c4ba9d0-4857-4c5e-bf9d-5441846d1726.png)
 
-![image](https://user-images.githubusercontent.com/110484578/183036458-ad219eb9-027f-4eeb-bdd2-c571927be640.png)
+![image](https://user-images.githubusercontent.com/110484578/183044049-38a38a2f-c315-47d8-ab27-b5d31fda8053.png)
+
+![image](https://user-images.githubusercontent.com/110484578/183044124-828f74af-ae26-4f75-bb57-2a57daab42b2.png)
 
 
-![image](https://user-images.githubusercontent.com/110484578/183037146-a0061845-ff92-4f01-bece-5a744ed567f1.png)
+
+gedit sky130_inv.spice
+
+![image](https://user-images.githubusercontent.com/110484578/183047494-62ef4826-1fa5-4829-be16-046942d1a46b.png)
+
+
+![image](https://user-images.githubusercontent.com/110484578/183054495-95a446cc-294f-4543-aed3-0043beec084b.png)
+
+
+![image](https://user-images.githubusercontent.com/110484578/183054626-dc5530ce-fd6d-4317-874c-3b6109d4d4bd.png)
+
+
+
+
