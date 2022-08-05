@@ -127,3 +127,12 @@ Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extra
 https://github.com/nickson-jose/vsdstdcelldesign
 
 ![image](https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png)
+
+
+![image](https://user-images.githubusercontent.com/110484578/183014227-754d224b-73cb-4d6c-8f14-ca2c41d0f742.png)
+
+![image](https://user-images.githubusercontent.com/110484578/183015209-995d09e8-0317-4332-a4e3-47b33a84da86.png)
+
+
+![image](https://user-images.githubusercontent.com/110484578/183015293-4c4ba9d0-4857-4c5e-bf9d-5441846d1726.png)
+
