@@ -153,5 +153,10 @@ gedit sky130_inv.spice
 ![image](https://user-images.githubusercontent.com/110484578/183054626-dc5530ce-fd6d-4317-874c-3b6109d4d4bd.png)
 
 
+![image](https://user-images.githubusercontent.com/110484578/183071534-e8c8d48c-af16-4df1-9e4a-c8009a595edd.png)
+
+
+<img src="https://user-images.githubusercontent.com/110484578/183071581-6206785a-814e-4d4f-9925-5c1e71a5f27e.png" width="850" height="350">
+
 
 
