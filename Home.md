@@ -126,37 +126,52 @@ Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extra
 # Day 3 - Design library cell using Magic Layout and ngspice characterization
 https://github.com/nickson-jose/vsdstdcelldesign
 
-![image](https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png)
+## Sizing effect of CMOS on rise and fall time
+## vstdcelldesign in magic
+<img src="https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png" width="900" height="200">
 
 
-![image](https://user-images.githubusercontent.com/110484578/183014227-754d224b-73cb-4d6c-8f14-ca2c41d0f742.png)
+<img src="https://user-images.githubusercontent.com/110484578/183014227-754d224b-73cb-4d6c-8f14-ca2c41d0f742.png" width="900" height="80">
 
-![image](https://user-images.githubusercontent.com/110484578/183015209-995d09e8-0317-4332-a4e3-47b33a84da86.png)
-
-
-![image](https://user-images.githubusercontent.com/110484578/183015293-4c4ba9d0-4857-4c5e-bf9d-5441846d1726.png)
-
-![image](https://user-images.githubusercontent.com/110484578/183044049-38a38a2f-c315-47d8-ab27-b5d31fda8053.png)
-
-![image](https://user-images.githubusercontent.com/110484578/183044124-828f74af-ae26-4f75-bb57-2a57daab42b2.png)
+<img src="https://user-images.githubusercontent.com/110484578/183015209-995d09e8-0317-4332-a4e3-47b33a84da86.png" width="900" height="70">
 
 
+<img src="https://user-images.githubusercontent.com/110484578/183015293-4c4ba9d0-4857-4c5e-bf9d-5441846d1726.png" width="500" height="500">
+
+
+## 16 Mask CMOS process
+### 1. Selecting a substrate
+### 2. Creating active region for transistors
+### 3. n well and p well formation
+### 4. Formation of gate
+### 5. Lightly Doped Drain (LDD) formation
+### 6. Source and Drain formation
+### 7. Steps to form contacts and interconnects
+### 8. Higher level metal formation
+
+## Extracting and updating spice model
+
+<img src="https://user-images.githubusercontent.com/110484578/183044049-38a38a2f-c315-47d8-ab27-b5d31fda8053.png" width="500" height="100">
+
+<img src="https://user-images.githubusercontent.com/110484578/183044124-828f74af-ae26-4f75-bb57-2a57daab42b2.png" width="600" height="200">
 
 gedit sky130_inv.spice
 
-![image](https://user-images.githubusercontent.com/110484578/183047494-62ef4826-1fa5-4829-be16-046942d1a46b.png)
+<img src="https://user-images.githubusercontent.com/110484578/183047494-62ef4826-1fa5-4829-be16-046942d1a46b.png" width="400" height="250">
 
 
-![image](https://user-images.githubusercontent.com/110484578/183054495-95a446cc-294f-4543-aed3-0043beec084b.png)
+<img src="https://user-images.githubusercontent.com/110484578/183054495-95a446cc-294f-4543-aed3-0043beec084b.png" width="500" height="350">
 
 
-![image](https://user-images.githubusercontent.com/110484578/183054626-dc5530ce-fd6d-4317-874c-3b6109d4d4bd.png)
+<img src="https://user-images.githubusercontent.com/110484578/183054626-dc5530ce-fd6d-4317-874c-3b6109d4d4bd.png" width="850" height="350">
 
 
-![image](https://user-images.githubusercontent.com/110484578/183071534-e8c8d48c-af16-4df1-9e4a-c8009a595edd.png)
+## Plot view in Ngspice
 
 
-<img src="https://user-images.githubusercontent.com/110484578/183071581-6206785a-814e-4d4f-9925-5c1e71a5f27e.png" width="850" height="350">
+<img src="https://user-images.githubusercontent.com/110484578/183071534-e8c8d48c-af16-4df1-9e4a-c8009a595edd.png" width="250" height="50">
+
+<img src="https://user-images.githubusercontent.com/110484578/183071581-6206785a-814e-4d4f-9925-5c1e71a5f27e.png" width="850" height="300">
 
 
 
