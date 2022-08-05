@@ -121,3 +121,9 @@ Outputs contain files of CDL(Circuit Description Language), GDS-II, LF and extra
 7. Provide necessary output capacitance(should be variable).
 8. Provide necessary stimulation command.
 9. Feed all inputs from 1-8 in the form of configuration file to characterization software called **GUNA** which will in return give us timing, noise and power files.
+
+***
+# Sky130 Day 3 - Design library cell using Magic Layout and ngspice characterization
+https://github.com/nickson-jose/vsdstdcelldesign
+
+![image](https://user-images.githubusercontent.com/110484578/183012660-43287000-c67c-4f19-84b5-600ee5c565d4.png)
