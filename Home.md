@@ -215,3 +215,14 @@ This is the plot that we get to see at the end. This clearly depicts the functio
 
 
 
+***
+
+
+# Day 4 - Pre-layout timing analysis and importance of good clock tree
+
+## Routing and Track info
+
+![image](https://user-images.githubusercontent.com/110484578/183245710-91d5eac2-3999-43bf-acbd-cab19d7a2485.png)
+
+
+
