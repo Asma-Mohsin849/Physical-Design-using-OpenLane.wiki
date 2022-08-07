@@ -225,4 +225,27 @@ This is the plot that we get to see at the end. This clearly depicts the functio
 ![image](https://user-images.githubusercontent.com/110484578/183245710-91d5eac2-3999-43bf-acbd-cab19d7a2485.png)
 
 
+grid 0.46um 0.34um 0.23um 0.17um
+
+![image](https://user-images.githubusercontent.com/110484578/183307507-3431f9b3-7dda-433b-89f2-e6b7d38dc5cc.png)
+
+ save sky130_vsdinv.mag
+use it open in magic
+lef write
+
+![image](https://user-images.githubusercontent.com/110484578/183307901-70ba4422-c978-4636-afea-312ca392ad97.png)
+
+![image](https://user-images.githubusercontent.com/110484578/183308225-1afd5926-8d18-47d8-a99d-45e68fd4bef9.png)
+
+![image](https://user-images.githubusercontent.com/110484578/183311206-404f7520-218c-43b1-b845-ca8536adfbb5.png)
+
+
+![image](https://user-images.githubusercontent.com/110484578/183309316-5e116b0a-4ce2-4f6a-bd20-9e0a2b309379.png)
+
+![image](https://user-images.githubusercontent.com/110484578/183309494-326def6e-d05e-49a6-ad35-ee79d8f5aa69.png)
+
+
+
+![image](https://user-images.githubusercontent.com/110484578/183311324-d835e8a4-2534-4cb8-8bde-afe785272c5d.png)
+
 
