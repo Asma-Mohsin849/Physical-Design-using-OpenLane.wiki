@@ -248,4 +248,6 @@ lef write
 
 ![image](https://user-images.githubusercontent.com/110484578/183311324-d835e8a4-2534-4cb8-8bde-afe785272c5d.png)
 
+![image](https://user-images.githubusercontent.com/110484578/183311622-9d1a7f78-e62e-4761-a864-ae96d1ec8fb7.png)
 
+cell sizing, buffering, strategy,driving strength of input cell
