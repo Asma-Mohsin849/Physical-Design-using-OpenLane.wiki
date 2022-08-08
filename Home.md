@@ -359,3 +359,12 @@ echo $::env(CTS_CLK_BUFFER_LIST)
 set $::env(CTS_CLK_BUFFER_LIST) [linsert $::env(CTS_CLK_BUFFER_LIST) 0 sky130_fd_sc_hd__clkbuf_1]
 
 
+gen_pdn
+
+![image](https://user-images.githubusercontent.com/110484578/183376386-f380ff06-a37e-42bc-878b-ed0e7a6198ee.png)
+
+
+run_routing
+
+![image](https://user-images.githubusercontent.com/110484578/183380359-0dfe94c3-8c66-4c97-b750-4c0fa0e0f3c8.png)
+
