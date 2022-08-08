@@ -1,6 +1,53 @@
 # Intro of RTL to GDS-II conversion
-RTL is the Verilog file that encompasses the functionality of any design at register level. For manufacturing purposes, it needs to convert it in GDS-II file i.e. the file that encompasses all the details like timings constraints, floor, power planning etc. necessary for manufacturing.
+RTL is the Verilog file that encompasses the functionality of any design at register level. For manufacturing purposes, it needs to convert it in GDS-II file i.e. the file that encompasses all the details like timings constraints, floor, power planning etc. necessary for manufacturing. The RTL to GSDII flow consists of the steps listed below:
+
+* Synthesis
+* Static Timing Analysis(STA)
+* Floorplanning
+* Placement
+* Clock Tree Synthesis(CTS)
+* Power Distribution Network (PDN)
+* Routing
+* GDSII conversion
+
 # Openlane 
+OpenLane flow consists of several stages. By default all flow steps are run in sequence. Each of these steps require a lot of tools in order to be compiled correctly. Let us have a look at these steps and the tools used in each step
+
+**Synthesis**
+1. yosys - Performs RTL synthesis
+2. abc - Performs technology mapping
+3. OpenSTA - Performs static timing analysis on the resulting netlist to generate timing reports
+
+**Floorplan and PDN**
+1. init_fp - Defines the core area for the macro as well as the rows (used for placement) and the tracks (used for routing)
+2. ioplacer - Places the macro input and output ports
+3. pdn - Generates the power distribution network
+4. tapcell - Inserts welltap and decap cells in the floorplan
+
+**Placement**
+1. RePLace - Performs global placement
+2. Resizer - Performs optional optimizations on the design
+3. OpenDP - Perfroms detailed placement to legalize the globally placed components
+
+**CTS**
+1. TritonCTS - Synthesizes the clock distribution network (the clock tree)
+
+**Routing**
+1. FastRoute - Performs global routing to generate a guide file for the detailed router
+2. CU-GR - Another option for performing global routing.
+3. TritonRoute - Performs detailed routing
+4. SPEF-Extractor - Performs SPEF extraction
+
+**GDSII Generation**
+1. Magic - Streams out the final GDSII layout file from the routed def
+2. Klayout - Streams out the final GDSII layout file from the routed def as a back-up
+
+**Checks**
+1. Magic - Performs DRC Checks & Antenna Checks
+2. Klayout - Performs DRC Checks
+3. Netgen - Performs LVS Checks
+4. CVC - Performs Circuit Validity Check
+
 # Day 1 -Inception of open-source EDA, OpenLANE and Sky130 PDK
 ## Invoking Openlane and use of interactive mode
 * Go to openlane directory and open terminal. 
@@ -219,154 +266,126 @@ This is the plot that we get to see at the end. This clearly depicts the functio
 
 
 # Day 4 - Pre-layout timing analysis and importance of good clock tree
-
 ## Routing and Track info
+ Tracks.info file is being used by tracks as the guiding rules for drawing the tracks. They tell the origin and spacing between two tracks in each direction and for each layer. For example in the figure shown below first line shows that for li1 layer it needs to have a offset of 0.23 and a pitch of 0.46 in horizontal direction. Similarly next row shows the specifications for Y axis. In this way it describes the track info for all layers.
 
-![image](https://user-images.githubusercontent.com/110484578/183245710-91d5eac2-3999-43bf-acbd-cab19d7a2485.png)
+<img src="https://user-images.githubusercontent.com/110484578/183245710-91d5eac2-3999-43bf-acbd-cab19d7a2485.png" width="350" height="350">
+
+## LEF File of Standard Cell
+In order to view our cell in magic first we set the grid according to the track info. For this open the .mag file and write the command given below in the window of magic
+
+**grid 0.46um 0.34um 0.23um 0.17um**
+
+We have some standard DRCs that must be followed. These are
+1. Input and output port must lie on intersection of vertical and horizontal tracks.
+2. Width of Standard Cell should be in odd multiple of horizontal track pitch.
+3. Height should be in odd multiple of vertical track pitch. 
+
+Given below figure shows that all of these DRCs are checked.
+
+<img src="https://user-images.githubusercontent.com/110484578/183307507-3431f9b3-7dda-433b-89f2-e6b7d38dc5cc.png" width="350" height="450">
 
 
-grid 0.46um 0.34um 0.23um 0.17um
+Next in order to save this .mag file and create lef file write the below commands in the console window of magic
 
-![image](https://user-images.githubusercontent.com/110484578/183307507-3431f9b3-7dda-433b-89f2-e6b7d38dc5cc.png)
+**save sky130_vsdinv.mag**
 
- save sky130_vsdinv.mag
-use it open in magic
-lef write
+**lef write**
+
+## Adding Custom Made Cell to the Library
+Now in order to add this cell to our library, we have to import the .lef file of our and other standard cells to the src folder in our design. This can also be seen in the images given below
 
 ![image](https://user-images.githubusercontent.com/110484578/183307901-70ba4422-c978-4636-afea-312ca392ad97.png)
 
 ![image](https://user-images.githubusercontent.com/110484578/183308225-1afd5926-8d18-47d8-a99d-45e68fd4bef9.png)
 
-![image](https://user-images.githubusercontent.com/110484578/183311206-404f7520-218c-43b1-b845-ca8536adfbb5.png)
+### Editing the config.tcl file
+In order to add our custom made cell in the library made the changes shown below in the config.tcl file.
 
+<img src="https://user-images.githubusercontent.com/110484578/183311206-404f7520-218c-43b1-b845-ca8536adfbb5.png" width="500" height="450">
 
-![image](https://user-images.githubusercontent.com/110484578/183309316-5e116b0a-4ce2-4f6a-bd20-9e0a2b309379.png)
+After this prep the design and write the 2 commands shown below in the terminal. After this we run synthesis and see that there are 1554 instances of our cell in the design.
 
 ![image](https://user-images.githubusercontent.com/110484578/183309494-326def6e-d05e-49a6-ad35-ee79d8f5aa69.png)
 
+## Reducing the Slack Time
+Next problem we encounter is the slack time. Slack should always be positive or 0 in order for our design to function. However in our design it is negative so we have to change some design strategies to encounter it. Here are some common suggestions to reduce slack time
+1. Set synth strategy to optimize delay.
+2. Increase cell size.
+3. Enable buffering.
+4. Increase driving strength of input cell.
 
-
-![image](https://user-images.githubusercontent.com/110484578/183311324-d835e8a4-2534-4cb8-8bde-afe785272c5d.png)
+Here we changed our synth strategy and run synthesis after it.
 
 ![image](https://user-images.githubusercontent.com/110484578/183311622-9d1a7f78-e62e-4761-a864-ae96d1ec8fb7.png)
 
-cell sizing, buffering, strategy,driving strength of input cell
+It can be seen that now our tns(Total Negative Slack) and wns(Worst Negative Slack) both are zero. Hence we have achieved our desired results
 
 ![image](https://user-images.githubusercontent.com/110484578/183339773-02d5b949-3d1b-4be7-9220-cb993e42a56b.png)
 
-run_floorplan init_floorplan
+After this we need to excecute the following commands
 
-run_placement
+**run_floorplan**
+
+**run_placement**
+
+### Magic view after placement
+In order to view our design in magic write the command shown below in the terminal
+
 ![image](https://user-images.githubusercontent.com/110484578/183341495-530c7468-14c7-42c7-a526-eb82d6fef7a5.png)
 
-![image](https://user-images.githubusercontent.com/110484578/183341525-b647bff7-0d35-4ab5-8ae7-9d8cb74e6d28.png)
-
- optimum fanout and enable buffering value then re run synthesis
-area increase
-
-report_net -connections_net no_
-driving and load pins
-
-more fanout more slew
-replace_cell_net no_our choice cell
-
-report_checks -fields(net cap slew input_pins) -digits 4
-
-upzing the buffer reduces transition time
-slack time should be below -1 
-
-run_floorplan
-run_placement
-
-run_cts
-
-![image](https://user-images.githubusercontent.com/110484578/183352667-1a2789d2-372c-41e1-8b58-05f3474f0131.png)
+<img src="https://user-images.githubusercontent.com/110484578/183341525-b647bff7-0d35-4ab5-8ae7-9d8cb74e6d28.png" width="400" height="400">
 
 
-openroad
-read_lef /openLANE_flow/designs/picorv32a/runs/04-08_06-32/tmp/merged.lef
-read_def /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/cts/picorv32a.cts.def
 
-write_db pico_cts.db
-read_db pico_cts.db
+### Clock Tree Synthesis
+CTS is a way to ensure that all cells that are bound to get the same clock have zero skew i.e. they should get the clock edges at the same time. Now there are many techniques for CTS but the one we will use is **H Tree**. In openlane TritonCTS tool is used to perform this synthesis. 
 
-read_verilog /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/synthesis/picorv32a.synthesis_cts.v
+After placement we run the command given below for CTS
 
-read_liberty -max $::env(LIB_SLOWEST)
-read_liberty -min $::env(LIB_FASTEST)
-read_sdc /openLANE_flow/designs/picorv32a/runs/my_base.sdc
+**run_cts**
 
-set_propagated_clock [all_clocks]
-report_checks -path_delay min_max -format full_clock_expanded -digits 4
+<img src="https://user-images.githubusercontent.com/110484578/183352667-1a2789d2-372c-41e1-8b58-05f3474f0131.png" width="600" height="300">
 
-exit
-we should include typical lib for typical analysis
-openroad
-read_db pico_cts.db
-read_verilog /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/synthesis/picorv32a.synthesis_cts.v
-read_liberty $::env(LIB_SYNTH_COMPLETE)
-link_design picorv32a
-read_sdc /openLANE_flow/designs/picorv32a/runs/my_base.sdc
-set_propagated_clock [all_clocks]
+Here we can see that now our slack time is positive as desired. 
 
-report_checks -path_delay min_max -fields {slew trans net cap input_pin} -format full_clock_expanded -digits 4
+***
 
-![image](https://user-images.githubusercontent.com/110484578/183371793-49eaeb7e-0794-4988-a1dd-32457aac6f14.png)
+# Day 5 - Final steps for RTL2GDS using tritonRoute and openSTA
+## Power Distribution Network
+Next we want to provide power to our whole chip. For this purpose we use PDN to
+1. Generate power ring in the space between our core and die.
+2. Place power rails on our chip.
 
-doesnot support multi corner analysis
-exit
-
-echo $::env(CTS_CLK_BUFFER_LIST)
-
-lreplace $::env(CTS_CLK_BUFFER_LIST) 0 0
-
-echo $::env(CTS_CLK_BUFFER_LIST)
-
-set $::env(CTS_CLK_BUFFER_LIST) [lreplace $::env(CTS_CLK_BUFFER_LIST) 0 0]
-echo $::env(CTS_CLK_BUFFER_LIST)
-
-echo $::env(CURRENT_DEF)
-
-set ::env(CURRENT_DEF) /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/placement/picorv32a.placement.def
-
-run_cts
-
-![image](https://user-images.githubusercontent.com/110484578/183373452-add32e02-16f3-4b92-b05f-166a223ef418.png)
-
-openroad
-
-read_lef /openLANE_flow/designs/picorv32a/runs/04-08_06-32/tmp/merged.lef
-read_def /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/cts/picorv32a.cts.def
-
-write_db pico_cts1.db
-read_db pico_cts1.db
-read_verilog /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/synthesis/picorv32a.synthesis_cts.v
-read_liberty $::env(LIB_SYNTH_COMPLETE)
-link_design picorv32a
-read_sdc /openLANE_flow/designs/picorv32a/runs/my_base.sdc
-set_propagated_clock [all_clocks]
-
-report_checks -path_delay min_max -fields {slew trans net cap input_pin} -format full_clock_expanded -digits 4
-
-![image](https://user-images.githubusercontent.com/110484578/183374810-5055a34e-2e31-4ce1-a6d5-d49c570d1a7c.png)
-
-report_clock_skew -hold
-report_clock_skew -setup
-
-exit
-
-echo $::env(CTS_CLK_BUFFER_LIST)
-set $::env(CTS_CLK_BUFFER_LIST) [linsert $::env(CTS_CLK_BUFFER_LIST) 0 sky130_fd_sc_hd__clkbuf_1]
-
-
-gen_pdn
+For this purpose we write the following command in the terminal
+**gen_pdn**
 
 ![image](https://user-images.githubusercontent.com/110484578/183376386-f380ff06-a37e-42bc-878b-ed0e7a6198ee.png)
 
+## Routing
+In routing we have 2 steps
+**1. Global Routing**
+ Global or fast routing provides routing guides for our interconnects. They give information about the layers and where the nets will be placed.
+**2. Detailed Routing**
+ Detailed routing lay metal traces to actually generate the routes. In addition to this, they also check for DRCs.
 
-run_routing
+For routing write the following command in the terminal
+**run_routing**
 
 ![image](https://user-images.githubusercontent.com/110484578/183380359-0dfe94c3-8c66-4c97-b750-4c0fa0e0f3c8.png)
 
+After this if you see any violations of DRC you will have to correct them manually. SPEC file is also generated during the process. It represents the wires on the chip in ASCII format according to IEEE standards. 
 
-![image](https://user-images.githubusercontent.com/110484578/183410217-29952446-50e2-4f0f-8633-57930eb019ad.png)
+<img src="https://user-images.githubusercontent.com/110484578/183410217-29952446-50e2-4f0f-8633-57930eb019ad.png" width="350" height="450">
+
+***
+
+# References
+* OpenLANE: https://github.com/The-OpenROAD-Project/OpenLane
+* VLSI System Design: https://www.vlsisystemdesign.com/
+
+***
+
+# Acknowledgement
+* [Kunal Ghosh](https://github.com/kunalg123), Co-founder, VSD Corp. Pvt. Ltd.
+* [Nickson Jose](https://github.com/nickson-jose)
