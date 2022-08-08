@@ -251,3 +251,111 @@ lef write
 ![image](https://user-images.githubusercontent.com/110484578/183311622-9d1a7f78-e62e-4761-a864-ae96d1ec8fb7.png)
 
 cell sizing, buffering, strategy,driving strength of input cell
+
+![image](https://user-images.githubusercontent.com/110484578/183339773-02d5b949-3d1b-4be7-9220-cb993e42a56b.png)
+
+run_floorplan init_floorplan
+
+run_placement
+![image](https://user-images.githubusercontent.com/110484578/183341495-530c7468-14c7-42c7-a526-eb82d6fef7a5.png)
+
+![image](https://user-images.githubusercontent.com/110484578/183341525-b647bff7-0d35-4ab5-8ae7-9d8cb74e6d28.png)
+
+ optimum fanout and enable buffering value then re run synthesis
+area increase
+
+report_net -connections_net no_
+driving and load pins
+
+more fanout more slew
+replace_cell_net no_our choice cell
+
+report_checks -fields(net cap slew input_pins) -digits 4
+
+upzing the buffer reduces transition time
+slack time should be below -1 
+
+run_floorplan
+run_placement
+
+run_cts
+
+![image](https://user-images.githubusercontent.com/110484578/183352667-1a2789d2-372c-41e1-8b58-05f3474f0131.png)
+
+
+openroad
+read_lef /openLANE_flow/designs/picorv32a/runs/04-08_06-32/tmp/merged.lef
+read_def /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/cts/picorv32a.cts.def
+
+write_db pico_cts.db
+read_db pico_cts.db
+
+read_verilog /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/synthesis/picorv32a.synthesis_cts.v
+
+read_liberty -max $::env(LIB_SLOWEST)
+read_liberty -min $::env(LIB_FASTEST)
+read_sdc /openLANE_flow/designs/picorv32a/runs/my_base.sdc
+
+set_propagated_clock [all_clocks]
+report_checks -path_delay min_max -format full_clock_expanded -digits 4
+
+exit
+we should include typical lib for typical analysis
+openroad
+read_db pico_cts.db
+read_verilog /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/synthesis/picorv32a.synthesis_cts.v
+read_liberty $::env(LIB_SYNTH_COMPLETE)
+link_design picorv32a
+read_sdc /openLANE_flow/designs/picorv32a/runs/my_base.sdc
+set_propagated_clock [all_clocks]
+
+report_checks -path_delay min_max -fields {slew trans net cap input_pin} -format full_clock_expanded -digits 4
+
+![image](https://user-images.githubusercontent.com/110484578/183371793-49eaeb7e-0794-4988-a1dd-32457aac6f14.png)
+
+doesnot support multi corner analysis
+exit
+
+echo $::env(CTS_CLK_BUFFER_LIST)
+
+lreplace $::env(CTS_CLK_BUFFER_LIST) 0 0
+
+echo $::env(CTS_CLK_BUFFER_LIST)
+
+set $::env(CTS_CLK_BUFFER_LIST) [lreplace $::env(CTS_CLK_BUFFER_LIST) 0 0]
+echo $::env(CTS_CLK_BUFFER_LIST)
+
+echo $::env(CURRENT_DEF)
+
+set ::env(CURRENT_DEF) /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/placement/picorv32a.placement.def
+
+run_cts
+
+![image](https://user-images.githubusercontent.com/110484578/183373452-add32e02-16f3-4b92-b05f-166a223ef418.png)
+
+openroad
+
+read_lef /openLANE_flow/designs/picorv32a/runs/04-08_06-32/tmp/merged.lef
+read_def /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/cts/picorv32a.cts.def
+
+write_db pico_cts1.db
+read_db pico_cts1.db
+read_verilog /openLANE_flow/designs/picorv32a/runs/04-08_06-32/results/synthesis/picorv32a.synthesis_cts.v
+read_liberty $::env(LIB_SYNTH_COMPLETE)
+link_design picorv32a
+read_sdc /openLANE_flow/designs/picorv32a/runs/my_base.sdc
+set_propagated_clock [all_clocks]
+
+report_checks -path_delay min_max -fields {slew trans net cap input_pin} -format full_clock_expanded -digits 4
+
+![image](https://user-images.githubusercontent.com/110484578/183374810-5055a34e-2e31-4ce1-a6d5-d49c570d1a7c.png)
+
+report_clock_skew -hold
+report_clock_skew -setup
+
+exit
+
+echo $::env(CTS_CLK_BUFFER_LIST)
+set $::env(CTS_CLK_BUFFER_LIST) [linsert $::env(CTS_CLK_BUFFER_LIST) 0 sky130_fd_sc_hd__clkbuf_1]
+
+
