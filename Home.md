@@ -87,13 +87,13 @@ This can be observed in the picture given below.
 
 
 
-## Clock Ratio
+## Flop Ratio
 * After creating a folder to save conversion data, write the command **run_synthesis** in the 1st terminal.
 * This will run the synthesis successfully and will also generate a report.
 * Scroll a little above and you will see the stat report.
-* From here we can calculate our clock ratio which is simply d flip flops/total cells.
+* From here we can calculate our Flop ratio which is simply d flip flops/total cells.
 * This ratio here is 1613/14876 = 0.109 = 10.9%
-* This specifies how much do we have the clock area out of the total design area. 
+* This specifies how much do we have the flip flop area out of the total design area. 
 <img src="https://user-images.githubusercontent.com/110484578/182668324-36f6e9a8-d925-44cb-b1b4-535c7dc4e393.png" width="600" height="500">
 
 ***
